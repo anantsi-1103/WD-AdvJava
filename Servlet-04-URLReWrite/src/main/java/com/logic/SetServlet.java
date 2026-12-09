@@ -26,11 +26,27 @@ public class SetServlet extends GenericServlet implements Servlet {
 		String book3 = req.getParameter("book3");
 		String book4 = req.getParameter("book4");
 
-		pw.print("<h1> Your books are added to the Cart</h1>");
+			String url = "get?"; // get?
+ 
+		if (book1 != null) {
+			url += "book1=" + book1 + "&";// get?"book1="+book1&
+		}
 
-		pw.print("<a href= 'get?book1=" + book1 + "&book2=" + book2 + "&book3=" + book3 + "&book4=" + book4
-				+ "'> Next </a> ");
+		if (book2 != null) {
+			url += "book2=" + book2 + "&";
+		}
 
+		if (book3 != null) {
+			url += "book3=" + book3 + "&";
+		}
+
+		if (book4 != null) {
+			url += "book4=" + book4 + "&";
+		}
+
+		pw.print("<h1>Your Books are added to the Cart !!</h1>");
+
+		pw.print("<a href='" + url + "'>Next</a>");
 	}
 
 }
