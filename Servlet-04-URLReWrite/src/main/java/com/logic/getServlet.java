@@ -25,22 +25,21 @@ public class getServlet extends GenericServlet {
 		String book3 = req.getParameter("book3");
 		String book4 = req.getParameter("book4");
 
-		if (book1 != null) {
+		if (book1 != null && !book1.equals("null")) {
 			pw.print(book1 + "<br>");
 		}
 
-		if (book2 != null) {
+		if (book2 != null && !book2.equals("null")) {
 			pw.print(book2 + "<br>");
 		}
 
-		if (book3 != null) {
+		if (book3 != null && !book3.equals("null")) {
 			pw.print(book3 + "<br>");
 		}
 
-		if (book4 != null) {
+		if (book4 != null && !book4.equals("null")) {
 			pw.print(book4 + "<br>");
 		}
-
 	}
 
 }
