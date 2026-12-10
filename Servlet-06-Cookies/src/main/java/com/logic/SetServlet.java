@@ -36,7 +36,7 @@ public class SetServlet extends HttpServlet {
 //				+ "<input type='hidden' name='book4' value='" + book4 + "'>" + "<input type='submit' value='Next'>"
 //				+ "</form>");
 		
-		if(book1 != null) {
+			if(book1 != null) {
 			Cookie ck = new Cookie("book_1", book1);
 			res.addCookie(ck); // cookie ko add kr rhe ho as a collection - array
 		}
