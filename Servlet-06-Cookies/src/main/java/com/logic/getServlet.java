@@ -32,19 +32,19 @@ public class getServlet extends HttpServlet {
 		Cookie ck[] = req.getCookies();
 
 		for (Cookie c : ck) {
-			if (c.getName().equals("book1")) {
+			if (c.getName().equals("book_1")) {
 				pw.print(c.getValue() + "<br>");
 			}
 
-			if (c.getName().equals("book2")) {
+			if (c.getName().equals("book_2")) {
 				pw.print(c.getValue() + "<br>");
 			}
 
-			if (c.getName().equals("book3")) {
+			if (c.getName().equals("book_3")) {
 				pw.print(c.getValue() + "<br>");
 			}
 
-			if (c.getName().equals("book4")) {
+			if (c.getName().equals("book_4")) {
 				pw.print(c.getValue() + "<br>");
 			}
 		}
