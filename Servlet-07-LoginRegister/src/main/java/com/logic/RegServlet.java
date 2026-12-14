@@ -1,80 +1,65 @@
 package com.logic;
 
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
-import java.io.PrintWriter;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
 
 /**
- * Servlet implementation class RegServlet
+ * Handles new user registration requests from reg.html.
  */
 @WebServlet("/reg")
 public class RegServlet extends HttpServlet {
+
 	private static final long serialVersionUID = 1L;
+	private static final String INSERT_USER_SQL = "INSERT INTO uinfo VALUES (?, ?, ?, ?)";
 
-	public static final String loadDriver = "com.mysql.cj.jdbc.Driver";
-	public static final String url = "jdbc:mysql://localhost:3306/WD_adv_4_30";
-	public static final String username = "root";
-	public static final String password = "Anant@1234";
-	Connection con;
-
-	public void init() throws ServletException {
-		try {
-			Class.forName(loadDriver);
-			con = DriverManager.getConnection(url, username, password);
-
-		} catch (ClassNotFoundException e) {
-			throw new ServletException("JDBC Driver not Found");
-		} catch (SQLException e) {
-			throw new ServletException("Database Connection error");
-		}
+	@Override
+	protected void doGet(HttpServletRequest req, HttpServletResponse res)
+			throws ServletException, IOException {
+		res.sendRedirect("reg.html");
 	}
 
-	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+	@Override
+	protected void doPost(HttpServletRequest req, HttpServletResponse res)
 			throws ServletException, IOException {
 
-	}
+		// 1. Read and clean form inputs
+		String fname = PageUtil.cleanParam(req.getParameter("fname"));
+		String lname = PageUtil.cleanParam(req.getParameter("lname"));
+		String uname = PageUtil.cleanParam(req.getParameter("uname"));
+		String pass = PageUtil.cleanParam(req.getParameter("pass"));
 
-	protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-
-		if (con == null) {
-			throw new ServletException("Database connection is null, check init()");
+		if (fname.isEmpty() || lname.isEmpty() || uname.isEmpty() || pass.isEmpty()) {
+			PageUtil.sendResult(res, false, "Missing Details",
+					"Please fill in all fields before submitting.",
+					"Back to Register", "reg.html");
+			return;
 		}
 
-		res.setContentType("text/html");
-		PrintWriter pw = res.getWriter();
-
-		String fname = req.getParameter("fname");
-		String lname = req.getParameter("lname");
-		String uname = req.getParameter("uname");
-		String pass = req.getParameter("pass");
-
-		try {
-			PreparedStatement ps = con.prepareStatement("insert into uinfo values(?,?,?,?)");
+		// 2. Save user into MySQL (try-with-resources closes Connection & Statement automatically)
+		try (Connection con = DBUtil.getConnection();
+			 PreparedStatement ps = con.prepareStatement(INSERT_USER_SQL)) {
 
 			ps.setString(1, fname);
 			ps.setString(2, lname);
 			ps.setString(3, uname);
 			ps.setString(4, pass);
-
 			ps.executeUpdate();
 
-			pw.println("<html><body bgcolor='black' text='white'><center>");
-			pw.println("<h2>Registration Successful</h2>");
-			pw.println("<a href='login.html'>Go to Login</a>");
-			pw.println("</center></body></html>");
+			PageUtil.sendResult(res, true, "Registration Successful",
+					"Welcome aboard, " + fname + "! Your account (" + uname + ") is ready.",
+					"Go to Login", "login.html");
 
 		} catch (Exception e) {
-			pw.println("<h3>Error: " + e.getMessage() + "</h3>");
+			PageUtil.sendResult(res, false, "Registration Failed",
+					"Error: " + e.getMessage(),
+					"Try Again", "reg.html");
 		}
-
 	}
-
 }
